@@ -1,9 +1,9 @@
 cask "g9browseragent" do
   arch arm: "arm64", intel: "x64"
 
-  version "3.12.0"
-  sha256 arm:   "5254067118c1ba0b0e3267ad1481a0cdf9f07ee6ae598353ff4b0e00d093dab8",
-         intel: "6552ec6307a07f73ad812ed4107ec0cada8543ef0c854ff9d8726beb28530eae"
+  version "3.12.1"
+  sha256 arm:   "3c2b2fab09b33a0121bd583ec2df21bc83303d4b442050cc3e5ad617c9f54e87",
+         intel: "f4012c288fadf8537d5f65d081c033ce2f3bade8dcf7938e712a44faf25b4e62"
 
   url "https://github.com/ImanKari/G9BrowserAgent/releases/download/v#{version}/G9BrowserAgent-#{version}-mac-#{arch}.dmg"
   name "G9BrowserAgent"
