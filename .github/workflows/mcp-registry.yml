@@ -1,0 +1,31 @@
+# Publishes G9BrowserAgent's server.json to the official MCP Registry. GitHub's OIDC token proves the
+# io.github.ImanKari namespace, so no secret is stored. Started by setup/channels/channels.mjs
+# (publish mcp-registry) in https://github.com/ImanKari/G9BrowserAgent, or by hand with a version.
+name: MCP Registry
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: G9BrowserAgent version, e.g. 3.12.1
+        required: true
+permissions:
+  id-token: write
+  contents: read
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    env:
+      VERSION: ${{ inputs.version }}
+    steps:
+      - name: Check the version
+        run: echo "$VERSION" | grep -Eq '^[0-9]+\.[0-9]+\.[0-9]+$'
+      - name: server.json of this version
+        run: curl -fsSL "https://raw.githubusercontent.com/ImanKari/G9BrowserAgent/v$VERSION/server.json" -o server.json && cat server.json
+      - name: Wait for the npm package
+        run: for i in $(seq 1 30); do npm view "g9browseragent@$VERSION" version && exit 0; sleep 60; done; exit 1
+      - name: mcp-publisher
+        run: curl -fsSL "https://github.com/modelcontextprotocol/registry/releases/latest/download/mcp-publisher_linux_amd64.tar.gz" | tar xz mcp-publisher
+      - name: Log in with GitHub OIDC
+        run: ./mcp-publisher login github-oidc
+      - name: Publish
+        run: ./mcp-publisher publish
